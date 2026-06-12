@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Warum arbeiten wir? – Arbeitsblatt 7. Klasse</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Baloo+2:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --blue:        #1D4ED8;
+      --blue-mid:    #2563EB;
+      --blue-light:  #DBEAFE;
+      --blue-pale:   #EFF6FF;
+      --navy:        #1E3A5F;
+      --teal:        #0F766E;
+      --teal-light:  #CCFBF1;
+      --amber:       #B45309;
+      --amber-light: #FEF3C7;
+      --green:       #15803D;
+      --green-light: #DCFCE7;
+      --text:        #1C1917;
+      --muted:       #64748B;
+      --border:      #CBD5E1;
+      --gray-bg:     #F8FAFC;
+      --light-bg:    #F1F5F9;
+    }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      font-size: 11.5pt;
+      color: var(--text);
+      background: #D1D5DB;
+      line-height: 1.55;
+    }
+
+    /* === PAGE LAYOUT === */
+    .page {
+      width: 210mm;
+      min-height: 297mm;
+      margin: 24px auto;
+      padding: 14mm 17mm 14mm 17mm;
+      background: white;
+      box-shadow: 0 6px 30px rgba(0,0,0,0.18);
+    }
+
+    @media print {
+      body { background: white; }
+      .page {
+        margin: 0; padding: 12mm 15mm;
+        box-shadow: none;
+        page-break-after: always;
+        min-height: unset;
+      }
+      .page:last-child { page-break-after: avoid; }
+      .no-print { display: none !important; }
+    }
+
+    /* === HEADER === */
+    .worksheet-header {
+      background: var(--navy);
+      color: white;
+      border-radius: 12px;
+      padding: 14px 20px;
+      margin-bottom: 13px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+    .wh-left { flex: 1; }
+    .wh-title {
+      font-family: 'Baloo 2', sans-serif;
+      font-size: 20pt;
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.3px;
+    }
+    .wh-sub {
+      font-size: 9pt;
+      opacity: 0.75;
+      margin-top: 3px;
+      letter-spacing: 0.3px;
+    }
+    .wh-badge {
+      background: rgba(255,255,255,0.15);
+      border: 1.5px solid rgba(255,255,255,0.3);
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 9.5pt;
+      text-align: center;
+      line-height: 1.5;
+      white-space: nowrap;
+    }
+    .wh-badge strong { font-size: 11pt; display: block; }
+
+    /* === NAME FIELDS === */
+    .meta-row {
+      display: flex;
+      gap: 14px;
+      margin-bottom: 13px;
+    }
+    .meta-field {
+      flex: 1;
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 3px;
+      font-size: 10pt;
+      color: var(--muted);
+    }
+    .meta-field span { font-weight: 800; color: var(--text); margin-right: 6px; }
+
+    /* === SECTIONS === */
+    .section { margin-bottom: 13px; }
+
+    .sec-head {
+      background: var(--blue-mid);
+      color: white;
+      font-family: 'Baloo 2', sans-serif;
+      font-size: 12pt;
+      font-weight: 800;
+      padding: 7px 14px;
+      border-radius: 8px 8px 0 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .sec-head.teal  { background: var(--teal); }
+    .sec-head.amber { background: #92400E; }
+    .sec-head.green { background: var(--green); }
+    .sec-head.dark  { background: #4338CA; }
+
+    .sec-body {
+      border: 2px solid var(--blue-mid);
+      border-top: none;
+      border-radius: 0 0 8px 8px;
+      padding: 12px 14px;
+    }
+    .sec-body.teal  { border-color: var(--teal); }
+    .sec-body.amber { border-color: #92400E; }
+    .sec-body.green { border-color: var(--green); }
+    .sec-body.dark  { border-color: #4338CA; }
+
+    /* === INFO BOX === */
+    .info-box {
+      background: var(--blue-pale);
+      border-left: 4px solid var(--blue-mid);
+      padding: 9px 13px;
+      border-radius: 0 6px 6px 0;
+      margin: 10px 0;
+      font-size: 10.5pt;
+    }
+    .info-box.amber { background: var(--amber-light); border-color: #B45309; }
+    .info-box.green { background: var(--green-light); border-color: var(--green); }
+    .info-box.teal  { background: var(--teal-light);  border-color: var(--teal); }
+
+    /* === TASK BOX === */
+    .task-box {
+      background: var(--gray-bg);
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      padding: 11px 13px;
+      margin-top: 10px;
+    }
+    .task-label {
+      font-family: 'Baloo 2', sans-serif;
+      font-weight: 800;
+      font-size: 11pt;
+      color: var(--blue-mid);
+      margin-bottom: 8px;
+    }
+
+    /* === TABLE === */
+    table { width: 100%; border-collapse: collapse; font-size: 10.5pt; margin-top: 7px; }
+    th {
+      background: var(--light-bg);
+      padding: 7px 10px;
+      text-align: left;
+      font-weight: 800;
+      border: 1.5px solid var(--border);
+      font-size: 10pt;
+    }
+    td { padding: 6px 10px; border: 1.5px solid var(--border); vertical-align: middle; }
+    tr:nth-child(even) td { background: var(--gray-bg); }
+    tr.hl td { background: var(--blue-light) !important; font-weight: 800; }
+    tr.hl2 td { background: var(--teal-light) !important; font-weight: 700; }
+
+    /* === CHECKBOX GRID === */
+    .cb-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .cb-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 10px;
+      background: white;
+      border: 1.5px solid var(--border);
+      border-radius: 7px;
+      font-size: 11pt;
+    }
+    .cb-box {
+      width: 19px; height: 19px;
+      border: 2px solid #94A3B8;
+      border-radius: 4px;
+      flex-shrink: 0;
+      background: white;
+    }
+
+    /* === WRITE LINES === */
+    .write-line {
+      border-bottom: 1.5px solid var(--border);
+      min-height: 27px;
+      margin: 5px 0;
+    }
+    .write-area {
+      border: 1.5px solid var(--border);
+      border-radius: 6px;
+      min-height: 68px;
+      margin-top: 8px;
+      background: white;
+    }
+
+    /* === DRAW BOX === */
+    .draw-box {
+      border: 2px dashed var(--border);
+      border-radius: 10px;
+      min-height: 90px;
+      margin-top: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #94A3B8;
+      font-style: italic;
+      font-size: 10pt;
+      background: var(--gray-bg);
+    }
+
+    /* === CHANCE CARDS === */
+    .chance-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+      margin-top: 10px;
+    }
+    .chance-card {
+      background: white;
+      border: 1.5px solid var(--border);
+      border-radius: 9px;
+      padding: 10px 12px;
+    }
+    .chance-card .tag {
+      display: inline-block;
+      background: var(--blue-light);
+      color: var(--blue-mid);
+      font-size: 8.5pt;
+      font-weight: 800;
+      padding: 2px 9px;
+      border-radius: 20px;
+      margin-bottom: 4px;
+    }
+    .chance-card.teal .tag  { background: var(--teal-light);  color: var(--teal); }
+    .chance-card.amber .tag { background: var(--amber-light); color: var(--amber); }
+    .chance-card.green .tag { background: var(--green-light); color: var(--green); }
+    .chance-title { font-weight: 800; font-size: 10.5pt; margin-bottom: 3px; }
+    .chance-desc  { color: var(--muted); font-size: 9.5pt; line-height: 1.45; }
+
+    /* === PAGE FOOTER === */
+    .pg-foot {
+      text-align: center;
+      font-size: 8.5pt;
+      color: #94A3B8;
+      margin-top: 11px;
+      padding-top: 9px;
+      border-top: 1px solid var(--light-bg);
+    }
+
+    /* === MINI HEADER (page 2) === */
+    .mini-head {
+      background: var(--light-bg);
+      border-radius: 9px;
+      padding: 9px 15px;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .mini-head-title {
+      font-family: 'Baloo 2', sans-serif;
+      font-size: 13pt;
+      font-weight: 800;
+      color: var(--navy);
+    }
+    .mini-name {
+      font-size: 10pt;
+      color: var(--muted);
+    }
+
+    /* === PRINT BUTTON (screen only) === */
+    .print-btn {
+      display: block;
+      width: 210mm;
+      margin: 0 auto 16px;
+      padding: 12px;
+      background: var(--blue-mid);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-family: 'Nunito', sans-serif;
+      font-size: 12pt;
+      font-weight: 800;
+      cursor: pointer;
+      text-align: center;
+      letter-spacing: 0.3px;
+    }
+    .print-btn:hover { background: var(--navy); }
+
+    p { margin-bottom: 5px; }
+    strong { font-weight: 800; }
+    em { font-style: italic; color: var(--muted); }
+  </style>
+</head>
+<body>
+
+<!-- PRINT BUTTON (screen only) -->
+<button class="print-btn no-print" onclick="window.print()">
+  🖨️ Arbeitsblatt drucken (2 Seiten, A4)
+</button>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- SEITE 1                                             -->
+<!-- ═══════════════════════════════════════════════════ -->
+<div class="page">
+
+  <!-- Header -->
+  <div class="worksheet-header">
+    <div class="wh-left">
+      <div class="wh-title">💼 Warum arbeiten wir?</div>
+      <div class="wh-sub">Berufsorientierung &nbsp;·&nbsp; 7. Klasse &nbsp;·&nbsp; Förderschule Lernen</div>
+    </div>
+    <div class="wh-badge">
+      <strong>✏️ Aufgabe</strong>
+      Bearbeite alle<br>Aufgaben!
+    </div>
+  </div>
+
+  <!-- Name / Datum / Klasse -->
+  <div class="meta-row">
+    <div class="meta-field"><span>Name:</span>___________________________________</div>
+    <div class="meta-field"><span>Datum:</span>_______________________</div>
+    <div class="meta-field" style="flex:0.6;"><span>Klasse:</span>__________</div>
+  </div>
+
+  <!-- ─── TEIL A: Generation ─────────────────────────── -->
+  <div class="section">
+    <div class="sec-head">🌍&nbsp; Teil A: In welcher Generation lebst du?</div>
+    <div class="sec-body">
+
+      <p>Jede Generation wächst in einer bestimmten Zeit auf. Diese Zeit beeinflusst, wie Menschen denken, was ihnen wichtig ist – und wie sie arbeiten.</p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Geburtsjahre</th>
+            <th>Besonderheit</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Baby Boomer</td>
+            <td>1946 – 1964</td>
+            <td>Aufbau nach dem Zweiten Weltkrieg · ein Job für immer</td>
+          </tr>
+          <tr>
+            <td>Generation X</td>
+            <td>1965 – 1980</td>
+            <td>Erste Computer kamen auf · noch kein Internet</td>
+          </tr>
+          <tr>
+            <td>Millennials</td>
+            <td>1981 – 1996</td>
+            <td>Mit dem Internet aufgewachsen · erste Handys</td>
+          </tr>
+          <tr>
+            <td>Generation Z</td>
+            <td>1997 – 2009</td>
+            <td>Smartphone von Anfang an · YouTube &amp; Instagram</td>
+          </tr>
+          <tr class="hl">
+            <td><strong>⭐ Generation Alpha</strong></td>
+            <td><strong>ab 2010</strong></td>
+            <td><strong>Das bist DU! &nbsp;· &nbsp;KI, TikTok &amp; ChatGPT</strong></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="info-box">
+        <strong>💡 Generation Alpha (α)</strong> – Du bist zwischen 2010 und 2024 geboren. Du bist mit Künstlicher Intelligenz (KI), Smartphones und sozialen Medien aufgewachsen. Für dich ist das ganz normal. Das verändert auch die Welt der Arbeit!
+      </div>
+
+      <div class="task-box">
+        <div class="task-label">✏️ Aufgabe 1 &nbsp;– Kreuze an: Was gehört zu deiner Generation?</div>
+        <div class="cb-grid">
+          <div class="cb-item"><div class="cb-box"></div> 📱 TikTok</div>
+          <div class="cb-item"><div class="cb-box"></div> 🤖 ChatGPT / Künstliche Intelligenz</div>
+          <div class="cb-item"><div class="cb-box"></div> 🎮 Minecraft / Roblox / Fortnite</div>
+          <div class="cb-item"><div class="cb-box"></div> 📺 Netflix / Amazon Prime</div>
+          <div class="cb-item"><div class="cb-box"></div> 😷 Corona / Schulschließungen</div>
+          <div class="cb-item"><div class="cb-box"></div> 🏠 Eltern im Homeoffice</div>
+          <div class="cb-item"><div class="cb-box"></div> 🎵 Spotify / Musik-Apps</div>
+          <div class="cb-item"><div class="cb-box"></div> ▶️ YouTube-Stars / Influencer</div>
+        </div>
+        <p style="margin-top:9px; font-size:10.5pt;">Was würdest du noch hinzufügen?</p>
+        <div class="write-line"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── TEIL B: Damals und Heute ──────────────────── -->
+  <div class="section">
+    <div class="sec-head teal">⏳&nbsp; Teil B: Arbeit – Damals und Heute</div>
+    <div class="sec-body teal">
+
+      <p>Arbeit bedeutete früher etwas anderes als heute. Viele Schulbücher und Hefte sind noch veraltet. Sie zeigen ein Bild von Arbeit, das es so kaum noch gibt.</p>
+
+      <div class="info-box teal">
+        <strong>Früher:</strong> Viele Menschen arbeiteten in Fabriken, auf Feldern oder im Bergbau. Man hatte oft <em>einen</em> Job das ganze Leben lang. Urlaub, Homeoffice oder Teilzeit gab es kaum.<br>
+        <strong>Heute:</strong> Arbeit passiert auch zuhause, am Laptop oder sogar mit dem Handy. Viele Menschen wechseln ihren Beruf mehrmals im Leben.
+      </div>
+
+      <div class="task-box">
+        <div class="task-label">✏️ Aufgabe 2 &nbsp;– Schreibe „Früher" oder „Heute" in die leere Spalte!</div>
+        <table>
+          <thead>
+            <tr>
+              <th style="width:72%">Beispiel</th>
+              <th>Früher oder Heute?</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Man arbeitet in der Fabrik am Fließband</td><td></td></tr>
+            <tr><td>Man arbeitet von zuhause am Laptop (Homeoffice)</td><td></td></tr>
+            <tr><td>Man macht denselben Job ein ganzes Leben lang</td><td></td></tr>
+            <tr><td>Man kann mit Videos im Internet Geld verdienen</td><td></td></tr>
+            <tr><td>Frauen sollten zuhause bleiben und nicht arbeiten</td><td></td></tr>
+            <tr><td>Frauen und Männer arbeiten gleichberechtigt</td><td></td></tr>
+            <tr><td>Computer und Roboter übernehmen viele einfache Aufgaben</td><td></td></tr>
+            <tr><td>Man kann sich seinen Arbeitstag oft selbst einteilen</td><td></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="pg-foot">Seite 1 von 2 &nbsp;·&nbsp; Berufsorientierung &nbsp;·&nbsp; 7. Klasse &nbsp;·&nbsp; Förderschule Lernen</div>
+</div><!-- END PAGE 1 -->
+
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- SEITE 2                                             -->
+<!-- ═══════════════════════════════════════════════════ -->
+<div class="page">
+
+  <!-- Mini Header -->
+  <div class="mini-head">
+    <div class="mini-head-title">💼 Warum arbeiten wir?</div>
+    <div class="mini-name">Name: ___________________________________</div>
+  </div>
+
+  <!-- ─── TEIL C: Gründe ────────────────────────────── -->
+  <div class="section">
+    <div class="sec-head">💡&nbsp; Teil C: Warum arbeiten Menschen?</div>
+    <div class="sec-body">
+
+      <p>Geld ist ein wichtiger Grund zum Arbeiten – aber nicht der einzige! Menschen arbeiten aus vielen verschiedenen Gründen.</p>
+
+      <div class="task-box">
+        <div class="task-label">✏️ Aufgabe 3 &nbsp;– Wähle deine Top 3 aus! Schreibe die Zahl 1, 2 oder 3 in das Kästchen.</div>
+        <div class="cb-grid">
+          <div class="cb-item"><div class="cb-box"></div> 💰 Geld verdienen – mir etwas leisten</div>
+          <div class="cb-item"><div class="cb-box"></div> 👥 Kollegen treffen – nicht allein sein</div>
+          <div class="cb-item"><div class="cb-box"></div> 🏆 Stolz auf meine Arbeit sein</div>
+          <div class="cb-item"><div class="cb-box"></div> 🕐 Einen Tagesplan / Struktur haben</div>
+          <div class="cb-item"><div class="cb-box"></div> 🏠 Wohnung und Essen bezahlen</div>
+          <div class="cb-item"><div class="cb-box"></div> 🌍 Etwas Sinnvolles für andere tun</div>
+          <div class="cb-item"><div class="cb-box"></div> 🎓 Etwas Neues lernen &amp; besser werden</div>
+          <div class="cb-item"><div class="cb-box"></div> 🎯 Einen Sinn im Leben finden</div>
+        </div>
+        <p style="margin-top:8px; font-size:10.5pt;">Mein eigener Grund: <span style="border-bottom:1.5px solid #CBD5E1; display:inline-block; width:280px;">&nbsp;</span></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── TEIL D: Neue Berufe ───────────────────────── -->
+  <div class="section">
+    <div class="sec-head dark">🚀&nbsp; Teil D: Neue Berufe für eure Generation</div>
+    <div class="sec-body dark">
+
+      <p>Viele Berufe, die es heute gibt, gab es vor 20 Jahren noch <em>gar nicht</em>! In 10 Jahren wird es wieder neue Berufe geben, die wir heute noch nicht kennen.</p>
+
+      <table>
+        <thead>
+          <tr><th>Neuer Beruf</th><th>Was macht man dort?</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>📱 Content Creator / Influencer*in</td><td>Videos und Beiträge für Social Media erstellen, mit Werbung Geld verdienen</td></tr>
+          <tr><td>🤖 KI-Trainer*in / Prompter*in</td><td>Computerprogrammen beibringen, wie sie Aufgaben lösen sollen</td></tr>
+          <tr><td>🎮 Game Designer*in / Streamer*in</td><td>Videospiele entwickeln oder live spielen und Geld verdienen</td></tr>
+          <tr><td>🚁 Drohnenpilot*in</td><td>Drohnen für Lieferungen, Fotos oder Inspektionen steuern</td></tr>
+          <tr><td>🌱 Nachhaltigkeitsmanager*in</td><td>Betriebe umweltfreundlicher machen – sehr gefragt!</td></tr>
+          <tr><td>📦 E-Commerce &amp; Logistik</td><td>Online-Bestellungen verwalten, versenden, organisieren</td></tr>
+          <tr class="hl2"><td><strong>🔧 Techniker*in &amp; Handwerk (digital)</strong></td><td><strong>Maschinen, Solar, Elektro – modernes Handwerk! Überall gesucht.</strong></td></tr>
+        </tbody>
+      </table>
+
+      <div class="task-box">
+        <div class="task-label">✏️ Aufgabe 4 &nbsp;– Welcher Beruf klingt interessant für dich? Schreibe auf, warum!</div>
+        <div class="write-line"></div>
+        <div class="write-line"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── TEIL E: Chancen ───────────────────────────── -->
+  <div class="section">
+    <div class="sec-head green">🌟&nbsp; Teil E: Deine Chancen – Es gibt immer einen Weg!</div>
+    <div class="sec-body green">
+
+      <p>Auch ohne Schulabschluss gibt es viele Möglichkeiten. Deutschland braucht dringend Fachkräfte – besonders im Handwerk, in der Pflege und in der Logistik!</p>
+
+      <div class="chance-grid">
+        <div class="chance-card">
+          <div class="tag">🔨 Handwerk</div>
+          <div class="chance-title">Elektriker*in, Maler*in, Tischler*in</div>
+          <div class="chance-desc">Handwerk sucht dringend junge Leute! Ausbildung direkt im Betrieb möglich.</div>
+        </div>
+        <div class="chance-card teal">
+          <div class="tag">🏥 Pflege &amp; Soziales</div>
+          <div class="chance-title">Pflegehelfer*in, Kita-Helfer*in</div>
+          <div class="chance-desc">Sehr wichtige Arbeit. Wird immer gebraucht. Einstieg auch ohne Abschluss möglich.</div>
+        </div>
+        <div class="chance-card amber">
+          <div class="tag">📦 Logistik &amp; Handel</div>
+          <div class="chance-title">Lager, Pakete, Einzelhandel</div>
+          <div class="chance-desc">Boomt durch Online-Shopping. Viele offene Stellen – auch für Einsteiger*innen.</div>
+        </div>
+        <div class="chance-card green">
+          <div class="tag">🎓 Vorbereitung &amp; Förderung</div>
+          <div class="chance-title">BVJ / BvB / Unterstützte Beschäftigung</div>
+          <div class="chance-desc">Förderprogramme helfen dir gezielt, einen guten Start ins Arbeitsleben zu finden.</div>
+        </div>
+      </div>
+
+      <div class="info-box green" style="margin-top:10px;">
+        <strong>💪 Das Wichtigste:</strong> Zuverlässigkeit, Pünktlichkeit und ein freundliches Auftreten sind oft wichtiger als ein Zeugnis. Viele Betriebe bilden selbst aus!
+      </div>
+
+      <div class="task-box">
+        <div class="task-label">✏️ Aufgabe 5 &nbsp;– Schreibe einen Beruf auf, der dich wirklich interessiert!</div>
+        <p style="font-size:10.5pt; margin-bottom:5px;">
+          Mein Wunschberuf: <span style="border-bottom:1.5px solid #CBD5E1; display:inline-block; width:190px;">&nbsp;</span>
+          &nbsp;&nbsp; Warum? <span style="border-bottom:1.5px solid #CBD5E1; display:inline-block; width:185px;">&nbsp;</span>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── TEIL F: Zukunftsbild ──────────────────────── -->
+  <div class="section">
+    <div class="sec-head amber">🎨&nbsp; Teil F: Mein Zukunftsbild</div>
+    <div class="sec-body amber">
+      <p><strong>Male oder schreibe:</strong> Was möchtest du einmal machen? Wie stellst du dir dein Arbeitsleben vor?</p>
+      <div class="draw-box">✏️ Hier malen oder schreiben …</div>
+    </div>
+  </div>
+
+  <div class="pg-foot">Seite 2 von 2 &nbsp;·&nbsp; Berufsorientierung &nbsp;·&nbsp; 7. Klasse &nbsp;·&nbsp; Förderschule Lernen</div>
+</div><!-- END PAGE 2 -->
+
+</body>
+</html>
